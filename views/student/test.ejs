@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam Mode</title>
+
+    <link rel="stylesheet" href="/css/main.css">
+
+    <script src="https://unpkg.com/monaco-editor@0.34.1/min/vs/loader.js"></script>
+</head>
+
+<body class="fullscreen-mode">
+
+<div style="display:flex;height:100vh;">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar panel">
+
+        <% test.questions.forEach(q => { %>
+            <div class="q-btn mb-3" id="qbtn-<%= q.id %>" onclick="loadQuestion(<%= q.id %>)">
+                Q<%= q.id %>
+            </div>
+        <% }) %>
+
+    </div>
+
+    <!-- MAIN -->
+    <div style="flex:1;display:flex;flex-direction:column;">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+
+            <div id="questionTitle"></div>
+
+            <div class="timer" id="timer"></div>
+
+            <form method="POST" action="/student/submit-test">
+                <input type="hidden" name="testId" value="<%= test.testId %>" />
+                <button class="btn btn-danger">Submit</button>
+            </form>
+
+        </div>
+
+        <!-- CONTENT -->
+        <div style="display:flex;flex:1;">
+
+            <!-- QUESTION PANEL -->
+            <div style="width:40%;padding:24px;overflow:auto;">
+
+                <div id="questionStatement" style="line-height:1.6;"></div>
+
+            </div>
+
+            <!-- EDITOR PANEL -->
+            <div style="flex:1;padding:20px;display:flex;flex-direction:column;">
+
+                <div id="editor" style="flex:1;border-radius:14px;overflow:hidden;"></div>
+
+                <div style="margin-top:10px;display:flex;gap:10px;">
+
+                    <button class="btn btn-primary" onclick="saveAnswer()">Save</button>
+
+                    <div id="saveStatus" style="font-size:13px;color:var(--text-muted);"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let questions = <%- JSON.stringify(test.questions) %>
+let savedAnswers = <%- JSON.stringify(attempt.answers || []) %>
+
+let endTime = new Date("<%= test.endTime %>").getTime()
+
+let currentQuestion = null
+let editor
+
+// ===============================
+// INIT MONACO
+// ===============================
+
+require.config({ paths: { vs: 'https://unpkg.com/monaco-editor@0.34.1/min/vs' }})
+
+require(["vs/editor/editor.main"], function () {
+
+    editor = monaco.editor.create(document.getElementById("editor"), {
+        value: "// Start coding...",
+        language: "java",
+        theme: "vs-dark",
+        fontSize: 14
+    })
+
+    loadQuestion(1)
+})
+
+// ===============================
+// LOAD QUESTION
+// ===============================
+
+function loadQuestion(id){
+
+    currentQuestion = id
+
+    document.querySelectorAll(".q-btn").forEach(btn => btn.classList.remove("active"))
+    document.getElementById("qbtn-"+id).classList.add("active")
+
+    const q = questions.find(q => q.id === id)
+
+    document.getElementById("questionTitle").innerText = q.title
+    document.getElementById("questionStatement").innerText = q.statement
+
+    // Load saved code
+    const saved = savedAnswers.find(a => a.questionId === id)
+    editor.setValue(saved ? saved.code : "// Start coding...")
+}
+
+// ===============================
+// SAVE ANSWER
+// ===============================
+
+function saveAnswer(){
+
+    const code = editor.getValue()
+
+    fetch("/student/save-answer",{
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({
+            testId:"<%= test.testId %>",
+            questionId:currentQuestion,
+            code
+        })
+    })
+    .then(res=>res.text())
+    .then(msg=>{
+
+        document.getElementById("saveStatus").innerText = "Saved ✓"
+
+        // mark answered
+        document.getElementById("qbtn-"+currentQuestion).classList.add("answered")
+
+        // update local cache
+        const existing = savedAnswers.find(a => a.questionId === currentQuestion)
+        if(existing){
+            existing.code = code
+        }else{
+            savedAnswers.push({questionId:currentQuestion, code})
+        }
+
+        setTimeout(()=>document.getElementById("saveStatus").innerText="",1500)
+    })
+}
+
+// ===============================
+// TIMER
+// ===============================
+
+function startTimer(){
+
+    const el = document.getElementById("timer")
+
+    setInterval(()=>{
+
+        const now = new Date().getTime()
+        const diff = endTime - now
+
+        if(diff <= 0){
+            alert("Time up! Auto submitting...")
+
+            fetch("/student/submit-test",{
+                method:"POST",
+                headers:{ "Content-Type":"application/json" },
+                body: JSON.stringify({ testId:"<%= test.testId %>" })
+            }).then(()=>location.reload())
+
+            return
+        }
+
+        const m = Math.floor(diff/60000)
+        const s = Math.floor((diff%60000)/1000)
+
+        el.innerText = m+"m "+s+"s"
+
+        if(diff < 60000){
+            el.style.color = "#ff4d4d"
+        }
+
+    },1000)
+}
+
+startTimer()
+
+// ===============================
+// EXIT WARNING
+// ===============================
+
+window.addEventListener("beforeunload", function (e) {
+    e.preventDefault()
+    e.returnValue = "Leaving will lock your test!"
+})
+
+// ===============================
+// MARK PRE-ANSWERED
+// ===============================
+
+savedAnswers.forEach(a=>{
+    const btn = document.getElementById("qbtn-"+a.questionId)
+    if(btn) btn.classList.add("answered")
+})
+
+</script>
+
+</body>
+</html>
+

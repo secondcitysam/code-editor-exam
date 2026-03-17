@@ -1,0 +1,300 @@
+/* ===============================
+   GLOBAL DESIGN SYSTEM
+=============================== */
+
+:root{
+
+--bg-main:#0a0b10;
+--bg-panel:#11131a;
+--bg-card:#151826;
+
+--border-soft:#262a3a;
+
+--text-primary:#f3f5ff;
+--text-secondary:#9aa3c7;
+--text-muted:#6c7393;
+
+/* ACCENT */
+--accent:#9b5cff;
+--accent-2:#5ce1ff;
+
+--radius:16px;
+
+}
+
+/* ===============================
+   BASE
+=============================== */
+
+*{
+box-sizing:border-box;
+transition: all .2s ease;
+}
+
+body{
+margin:0;
+font-family:"Inter",system-ui;
+background:
+radial-gradient(circle at 20% 10%, #181c2b 0%, transparent 40%),
+radial-gradient(circle at 80% 90%, #1a1f33 0%, transparent 40%),
+var(--bg-main);
+color:var(--text-primary);
+}
+
+/* ===============================
+   APP SHELL
+=============================== */
+
+.app-shell{
+max-width:1300px;
+margin:auto;
+padding:32px;
+}
+
+/* ===============================
+   HEADER
+=============================== */
+
+.hero-header{
+background:linear-gradient(160deg,#141822,#11141c);
+border:1px solid var(--border-soft);
+border-radius:var(--radius);
+padding:20px 26px;
+margin-bottom:30px;
+}
+
+.hero-content{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+/* BRAND */
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.brand-logo{
+width:40px;
+height:40px;
+border-radius:10px;
+background:linear-gradient(135deg,var(--accent),var(--accent-2));
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:600;
+color:white;
+}
+
+.brand-title{
+font-size:20px;
+font-weight:600;
+}
+
+.brand-subtitle{
+font-size:12px;
+color:var(--text-secondary);
+}
+
+/* USER BAR */
+
+.team-credit{
+font-size:13px;
+color:var(--text-muted);
+}
+
+.mode-btn{
+border:1px solid var(--border-soft);
+background:var(--bg-panel);
+color:var(--text-secondary);
+padding:6px 14px;
+border-radius:20px;
+font-size:12px;
+text-decoration:none;
+}
+
+.mode-btn:hover{
+color:white;
+border-color:var(--accent);
+}
+
+/* ===============================
+   GRID + CARDS
+=============================== */
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+gap:22px;
+}
+
+.service-card{
+background:linear-gradient(165deg,#1b2030,#151925);
+border-radius:var(--radius);
+padding:22px;
+border:1px solid var(--border-soft);
+transition:all .25s ease;
+}
+
+.service-card:hover{
+transform:translateY(-6px);
+border-color:rgba(155,92,255,.4);
+box-shadow:0 20px 40px rgba(0,0,0,.6);
+}
+
+/* TEXT */
+
+.service-title{
+font-size:17px;
+font-weight:600;
+margin-bottom:6px;
+}
+
+.service-desc{
+font-size:13px;
+color:var(--text-secondary);
+margin-bottom:10px;
+}
+
+.service-meta{
+font-size:12px;
+color:var(--text-muted);
+}
+
+/* ===============================
+   INPUTS
+=============================== */
+
+.search-input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid var(--border-soft);
+background:var(--bg-panel);
+color:var(--text-primary);
+font-size:13px;
+}
+
+.search-input:focus{
+outline:none;
+border-color:var(--accent);
+box-shadow:0 0 0 1px rgba(155,92,255,.4);
+}
+
+/* ===============================
+   BUTTONS
+=============================== */
+
+.search-btn{
+padding:10px 16px;
+border:none;
+border-radius:10px;
+background:linear-gradient(135deg,var(--accent),#6f7cff);
+color:white;
+cursor:pointer;
+font-size:13px;
+}
+
+.search-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 20px rgba(155,92,255,.35);
+}
+
+.btn{
+padding:8px 14px;
+border-radius:8px;
+border:none;
+cursor:pointer;
+font-size:12px;
+}
+
+.btn-primary{
+background:linear-gradient(135deg,var(--accent),#6f7cff);
+color:white;
+}
+
+.btn-danger{
+background:#ff4d6d;
+color:white;
+}
+
+/* ===============================
+   EXAM UI
+=============================== */
+
+.sidebar{
+width:120px;
+padding:12px;
+display:flex;
+flex-direction:column;
+gap:10px;
+background:var(--bg-panel);
+border-right:1px solid var(--border-soft);
+}
+
+.q-btn{
+background:transparent;
+border:1px solid var(--border-soft);
+padding:10px;
+border-radius:10px;
+color:var(--text-secondary);
+cursor:pointer;
+text-align:center;
+}
+
+.q-btn:hover{
+border-color:var(--accent);
+color:white;
+}
+
+.q-btn.active{
+background:var(--accent);
+color:white;
+border:none;
+}
+
+.q-btn.answered{
+background:linear-gradient(135deg,#5ce1ff,#6a8cff);
+color:white;
+border:none;
+}
+
+/* TOPBAR */
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px 16px;
+border-bottom:1px solid var(--border-soft);
+background:#0f1220;
+}
+
+/* TIMER */
+
+.timer{
+font-size:13px;
+color:var(--accent-2);
+font-weight:600;
+}
+
+/* ===============================
+   FULLSCREEN EXAM MODE
+=============================== */
+
+.fullscreen-mode{
+background:#0a0c11;
+}
+
+/* ===============================
+   UTILITIES
+=============================== */
+
+.panel{
+background:var(--bg-panel);
+border-radius:var(--radius);
+border:1px solid var(--border-soft);
+}

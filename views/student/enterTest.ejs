@@ -1,0 +1,24 @@
+<%- include('../layouts/base', { title: "Enter Test" }) %>
+
+<div class="services-grid" style="max-width:500px;margin:auto;">
+
+    <div class="service-card">
+
+        <div class="service-title">Enter Test</div>
+
+        <form method="POST" action="/student/enter-test">
+
+            <input type="hidden" name="testId" value="<%= testId %>">
+
+            <input class="search-input" name="password" placeholder="Test Password"><br><br>
+
+            <button class="search-btn">Start Test</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<%- include('../layouts/footer') %>

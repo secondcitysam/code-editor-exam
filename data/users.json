@@ -1,0 +1,26 @@
+[
+  {
+    "id": "74248f22-9c56-47cc-be05-b7d4bfd2829c",
+    "email": "admin@test.com",
+    "password": "123",
+    "role": "admin"
+  },
+  {
+    "id": "cf7f0c19-9a73-4a11-a6cf-ea51f613631b",
+    "email": "student@test.com",
+    "password": "123",
+    "role": "student"
+  },
+  {
+    "id": "7eb6fec5-e2fd-4a62-b36b-e0b9f6b7f03b",
+    "email": "sam@gmail.com",
+    "password": "111111",
+    "role": "admin"
+  },
+  {
+    "id": "03f3735c-0324-4c56-b3d9-1dbcbeb7dab7",
+    "email": "asad@gmail.com",
+    "password": "111111",
+    "role": "student"
+  }
+]

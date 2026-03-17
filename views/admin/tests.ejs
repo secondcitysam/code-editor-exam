@@ -1,0 +1,50 @@
+<%- include('../layouts/base', { title: "Tests" }) %>
+
+<div class="services-section">
+
+    <div class="section-header">
+        <div class="section-title">All Tests</div>
+    </div>
+
+    <div class="services-grid">
+
+        <% tests.forEach(test => { %>
+
+            <div class="service-card">
+
+                <div class="service-title"><%= test.name %></div>
+
+                <div class="service-meta">
+                    ID: <%= test.testId %>
+                </div>
+
+                <div class="service-meta">
+                    Status: <b><%= test.status %></b>
+                </div>
+
+                <div class="service-meta">
+                    Questions: <%= test.questions.length %>
+                </div>
+
+                <br>
+
+                <a href="/admin/add-questions-ui/<%= test.testId %>" class="mode-btn">
+                    Add Questions
+                </a>
+
+                <br><br>
+
+                <a href="/admin/download/<%= test.testId %>" class="mode-btn">
+                    Download
+                </a>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</div>
+
+
+<%- include('../layouts/footer') %>

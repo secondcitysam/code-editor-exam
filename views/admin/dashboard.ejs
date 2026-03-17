@@ -1,0 +1,53 @@
+<%- include('../layouts/base', { title: "Admin", user: user }) %>
+
+<div class="services-section">
+
+    <div class="section-header">
+        <div class="section-title">Admin Control Panel</div>
+    </div>
+
+    <div class="services-grid">
+
+        <!-- CREATE TEST -->
+        <div class="service-card">
+
+            <div class="service-title">Create New Test</div>
+            <div class="service-desc">Set up a new exam environment</div>
+
+            <form method="POST" action="/admin/create-test">
+
+                <input class="search-input" name="name" placeholder="Test Name"><br><br>
+
+                <input class="search-input" name="testId" placeholder="Test ID"><br><br>
+
+                <input class="search-input" name="password" placeholder="Password"><br><br>
+
+                <input class="search-input" type="datetime-local" name="startTime"><br><br>
+
+                <input class="search-input" type="datetime-local" name="endTime"><br><br>
+
+                <button class="search-btn">Create Test</button>
+
+            </form>
+
+        </div>
+
+        <!-- VIEW TESTS -->
+        <div class="service-card">
+
+            <div class="service-title">Manage Tests</div>
+            <div class="service-desc">View, update and download submissions</div>
+
+            <br>
+
+            <a href="/admin/tests" class="search-btn">
+                View All Tests
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('../layouts/footer') %>

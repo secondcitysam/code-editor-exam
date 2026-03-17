@@ -1,0 +1,28 @@
+<%- include('../layouts/base', { title: "Login", user: user }) %>
+
+<div class="services-grid" style="max-width:500px;margin:auto;">
+
+    <div class="service-card">
+
+        <div class="service-title">Login</div>
+        <div class="service-desc">Access your exam environment</div>
+
+        <form method="POST" action="/login">
+
+            <input class="search-input" name="email" placeholder="Email"><br><br>
+
+            <input class="search-input" type="password" name="password" placeholder="Password"><br><br>
+
+            <button class="search-btn">Login</button>
+
+        </form>
+
+        <br>
+
+        <a href="/signup">Create account</a>
+
+    </div>
+
+</div>
+
+<%- include('../layouts/footer') %>

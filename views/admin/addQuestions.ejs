@@ -1,0 +1,34 @@
+<%- include('../layouts/base', { title: "Add Questions" }) %>
+
+<div class="services-section">
+
+    <div class="section-header">
+        <div class="section-title">Add Questions</div>
+    </div>
+
+    <form method="POST" action="/admin/add-questions/<%= testId %>">
+
+        <% for(let i=1;i<=10;i++){ %>
+
+            <div class="service-card">
+
+                <div class="service-title">Question <%= i %></div>
+
+                <input class="search-input" name="title_<%= i %>" placeholder="Title"><br><br>
+
+                <textarea class="search-input" name="statement_<%= i %>" placeholder="Problem Statement"></textarea>
+
+            </div>
+
+        <% } %>
+
+        <br>
+
+        <button class="search-btn">Submit Questions</button>
+
+    </form>
+
+</div>
+
+
+<%- include('../layouts/footer') %>
