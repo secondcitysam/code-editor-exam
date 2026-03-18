@@ -61,16 +61,18 @@ exports.getAllTests = (req, res) => {
 
     const enriched = tests.map(test => {
 
-        const start = new Date(test.startTime)
-        const end = new Date(test.endTime)
 
-        let status = "UPCOMING"
 
-        if (now >= start && now <= end) {
-            status = "LIVE"
-        } else if (now > end) {
-            status = "COMPLETED"
-        }
+const start = new Date(test.startTime).getTime()
+const end = new Date(test.endTime).getTime()
+
+let status = "UPCOMING"
+
+if (now >= start && now <= end) {
+    status = "LIVE"
+} else if (now > end) {
+    status = "COMPLETED"
+}
 
         return {
             ...test,

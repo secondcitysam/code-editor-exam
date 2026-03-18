@@ -18,16 +18,16 @@ exports.getAvailableTests = (req, res) => {
     const visibleTests = tests
         .map(test => {
 
-            const start = new Date(test.startTime)
-            const end = new Date(test.endTime)
+const start = new Date(test.startTime).getTime()
+const end = new Date(test.endTime).getTime()
 
-            let status = "UPCOMING"
+let status = "UPCOMING"
 
-            if (now >= start && now <= end) {
-                status = "LIVE"
-            } else if (now > end) {
-                status = "COMPLETED"
-            }
+if (now >= start && now <= end) {
+    status = "LIVE"
+} else if (now > end) {
+    status = "COMPLETED"
+}
 
             // check attempt
             const attempt = attempts.find(a =>
@@ -71,14 +71,13 @@ exports.enterTest = (req, res) => {
         return res.redirect(`/student/enter/${testId}`)
     }
 
-    const now = new Date()
-    const start = new Date(test.startTime)
-    const end = new Date(test.endTime)
+const now = Date.now()
+const start = new Date(test.startTime).getTime()
+const end = new Date(test.endTime).getTime()
 
-    if (!(now >= start && now <= end)) {
-        return res.redirect("/student/dashboard")
-    }
-
+if (!(now >= start && now <= end)) {
+    return res.redirect("/student/dashboard")
+}
     let attempt = db.findOne("attempts.json", a =>
         a.studentId === studentId && a.testId === testId
     )
